@@ -1,0 +1,6 @@
+{
+  "name": "MetaSkillGroup Admin Workspace Sidebar",
+  "description": "Enterprise SaaS admin dashboard featuring a collapsible workspace sidebar, nested navigation, icon-rail flyouts, responsive drawer, and downloadable source bundle.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

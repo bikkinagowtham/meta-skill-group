@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MetaSkillGroup Admin Workspace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.6.0/fonts/remixicon.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <!-- Mobile Sidebar Backdrop Overlay -->
+    <div class="sidebar-overlay" id="sidebarOverlay" aria-hidden="true"></div>
+
+    <!-- Admin Workspace Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="Workspace navigation">
+      <!-- Brand & Collapse Controls -->
+      <div class="sidebar-header">
+        <a href="#overview" class="brand-lockup" id="brandHomeLink">
+          <span class="brand-mark" aria-hidden="true">
+            <i class="ri-stack-fill"></i>
+          </span>
+          <span class="brand-text">MetaSkillGroup</span>
+        </a>
+
+        <button
+          type="button"
+          class="icon-btn collapse-btn"
+          id="collapseBtn"
+          aria-label="Collapse sidebar"
+          aria-expanded="true"
+          data-tooltip="Collapse sidebar"
+        >
+          <i class="ri-sidebar-fold-line" id="collapseIcon" aria-hidden="true"></i>
+        </button>
+
+        <button
+          type="button"
+          class="icon-btn mobile-close-btn"
+          id="mobileCloseBtn"
+          aria-label="Close navigation drawer"
+        >
+          <i class="ri-close-line" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <!-- Workspace Switcher -->
+      <div class="workspace-switcher" id="workspaceSwitcher">
+        <button
+          type="button"
+          class="workspace-trigger"
+          id="workspaceSwitcherBtn"
+          aria-haspopup="listbox"
+          aria-expanded="false"
+          aria-controls="workspaceDropdown"
+          data-tooltip="Switch workspace"
+        >
+          <span class="workspace-avatar" id="workspaceAvatar" aria-hidden="true">MS</span>
+          <span class="workspace-meta">
+            <span class="workspace-name" id="workspaceName">MetaSkillGroup HQ</span>
+            <span class="workspace-subtitle" id="workspaceSubtitle">Enterprise Admin · 142 seats</span>
+          </span>
+          <i class="ri-expand-up-down-line workspace-chevron" aria-hidden="true"></i>
+        </button>
+
+        <div
+          class="workspace-dropdown"
+          id="workspaceDropdown"
+          role="listbox"
+          aria-label="Select workspace"
+          hidden
+        >
+          <div class="dropdown-header">Switch workspace</div>
+          <div class="workspace-list" id="workspaceList"></div>
+        </div>
+      </div>
+
+      <!-- Dynamic Navigation Menu Container -->
+      <nav class="sidebar-nav" id="sidebarNav" aria-label="Primary navigation">
+        <!-- Populated dynamically from script.js -->
+      </nav>
+
+      <!-- User Profile Card -->
+      <div class="sidebar-footer">
+        <div class="user-profile-wrapper" id="userProfileWrapper">
+          <button
+            type="button"
+            class="user-card"
+            id="userProfileBtn"
+            aria-haspopup="menu"
+            aria-expanded="false"
+            aria-controls="userMenuDropdown"
+            data-tooltip="Elena Vance · Principal Admin"
+          >
+            <span class="user-avatar" aria-hidden="true">EV</span>
+            <span class="user-info">
+              <span class="user-name">Elena Vance</span>
+              <span class="user-role">Principal Admin</span>
+            </span>
+            <i class="ri-more-2-fill user-menu-icon" aria-hidden="true"></i>
+          </button>
+
+          <div
+            class="user-dropdown"
+            id="userMenuDropdown"
+            role="menu"
+            aria-label="Account options"
+            hidden
+          >
+            <div class="user-dropdown-summary">
+              <span class="user-dropdown-name">Elena Vance</span>
+              <span class="user-dropdown-email">elena.vance@metaskillgroup.io</span>
+            </div>
+            <div class="dropdown-divider"></div>
+            <button type="button" class="dropdown-item" role="menuitem" data-user-action="settings">
+              <i class="ri-user-settings-line" aria-hidden="true"></i>
+              <span>Account Preferences</span>
+            </button>
+            <button type="button" class="dropdown-item" role="menuitem" data-user-action="audit">
+              <i class="ri-shield-check-line" aria-hidden="true"></i>
+              <span>Security &amp; Audit</span>
+            </button>
+            <div class="dropdown-divider"></div>
+            <button type="button" class="dropdown-item is-danger" role="menuitem" data-user-action="signout">
+              <i class="ri-logout-box-r-line" aria-hidden="true"></i>
+              <span>Sign Out</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Dashboard Viewport -->
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button
+            type="button"
+            class="icon-btn mobile-menu-btn"
+            id="mobileMenuBtn"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="sidebar"
+          >
+            <i class="ri-menu-2-line" aria-hidden="true"></i>
+          </button>
+
+          <nav class="breadcrumbs" aria-label="Breadcrumb">
+            <span class="breadcrumb-item" id="breadcrumbWorkspace">MetaSkillGroup HQ</span>
+            <span class="breadcrumb-sep" aria-hidden="true">/</span>
+            <span class="breadcrumb-item" id="breadcrumbGroup">Core Workspace</span>
+            <span class="breadcrumb-sep" aria-hidden="true">/</span>
+            <span class="breadcrumb-current" id="breadcrumbPage">Overview</span>
+          </nav>
+        </div>
+
+        <div class="topbar-actions">
+          <button type="button" class="btn-primary" id="primaryActionBtn">
+            <i class="ri-download-2-line" aria-hidden="true"></i>
+            <span id="primaryActionLabel">Export Report</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="main-content" id="mainContent">
+        <!-- Context Header -->
+        <section class="page-header" aria-labelledby="pageTitle">
+          <div class="page-header-copy">
+            <h1 class="page-title" id="pageTitle">Workspace Overview</h1>
+            <p class="page-description" id="pageDescription">
+              Monitor cohort throughput, instructor utilization, and enterprise skill readiness across active accounts.
+            </p>
+            <div class="page-meta" id="pageMeta">
+              <span>MetaSkillGroup HQ</span>
+              <span aria-hidden="true">·</span>
+              <span>Q4 Operations</span>
+              <span aria-hidden="true">·</span>
+              <span>Updated 3 mins ago</span>
+            </div>
+          </div>
+
+          <div class="page-header-controls">
+            <button type="button" class="btn-secondary" id="secondaryActionBtn">
+              <i class="ri-add-line" aria-hidden="true"></i>
+              <span id="secondaryActionLabel">New Cohort</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- 4-Column KPI Strip -->
+        <section class="kpi-grid" id="kpiGrid" aria-label="Key workspace metrics">
+          <!-- Populated dynamically by script.js -->
+        </section>
+
+        <!-- Two-Column Operations Grid -->
+        <section class="workspace-grid">
+          <!-- Primary Data Grid -->
+          <div class="panel panel-table">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title" id="tableTitle">Active Program Operations</h2>
+                <p class="panel-subtitle" id="tableSubtitle">Live operational roster scoped to the active section and workspace.</p>
+              </div>
+              <div class="panel-controls">
+                <label class="search-field" for="tableSearchInput">
+                  <i class="ri-search-line" aria-hidden="true"></i>
+                  <input
+                    type="search"
+                    id="tableSearchInput"
+                    placeholder="Filter records..."
+                    autocomplete="off"
+                  >
+                </label>
+                <div class="segmented-tabs" id="statusFilterTabs" role="tablist" aria-label="Filter by status">
+                  <button type="button" class="segmented-tab is-active" data-status="all" role="tab" aria-selected="true">All</button>
+                  <button type="button" class="segmented-tab" data-status="Active" role="tab" aria-selected="false">Active</button>
+                  <button type="button" class="segmented-tab" data-status="Review" role="tab" aria-selected="false">Review</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Record</th>
+                    <th scope="col">Lead / Owner</th>
+                    <th scope="col">Status</th>
+                    <th scope="col" class="text-right">Metric</th>
+                    <th scope="col" class="text-right">Updated</th>
+                  </tr>
+                </thead>
+                <tbody id="dataTableBody">
+                  <!-- Populated dynamically by script.js -->
+                </tbody>
+              </table>
+            </div>
+
+            <div class="table-empty" id="tableEmptyState" hidden>
+              <i class="ri-inbox-2-line" aria-hidden="true"></i>
+              <p class="table-empty-title">No matching records</p>
+              <p class="table-empty-copy">Adjust your search query or clear the status filter to inspect all items.</p>
+              <button type="button" class="btn-secondary" id="resetFiltersBtn">Reset Filters</button>
+            </div>
+          </div>
+
+          <!-- Secondary Activity & Context Column -->
+          <div class="panel panel-side">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Recent Governance Activity</h2>
+                <p class="panel-subtitle">Chronological events within this workspace.</p>
+              </div>
+            </div>
+
+            <ul class="activity-list" id="activityFeed">
+              <!-- Populated dynamically by script.js -->
+            </ul>
+
+            <div class="panel-divider"></div>
+
+            <div class="quick-actions">
+              <h3 class="quick-actions-heading">Workspace Shortcuts</h3>
+              <div class="quick-actions-grid" id="quickActionsList">
+                <!-- Populated dynamically by script.js -->
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Collapsed Rail Tooltip -->
+    <div class="rail-tooltip" id="railTooltip" role="tooltip" hidden></div>
+
+    <!-- Collapsed Rail Flyout Menu -->
+    <div class="rail-flyout" id="railFlyout" role="menu" aria-label="Section submenu" hidden>
+      <div class="rail-flyout-header" id="railFlyoutTitle">Section</div>
+      <div class="rail-flyout-list" id="railFlyoutList"></div>
+    </div>
+
+    <!-- Action Confirmation Toast -->
+    <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
